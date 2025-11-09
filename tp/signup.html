@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inscrivez-vous sur Facebook | Facebook</title>
+<link rel="icon" href="https://upload.wikimedia.org/wikipedia/commons/0/05/Facebook_Logo_%282019%29.png" type="image/png">
+<style>
+* { box-sizing: border-box; }
+body { margin:0; font-family: Helvetica, Arial, sans-serif; background-color: #f0f2f5; }
+.container { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding: 20px; }
+.logo { color: #1877f2; font-size: 52px; font-weight: bold; margin-bottom: 10px; cursor: pointer; }
+.signup-box { width: 430px; background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); padding: 20px; }
+.signup-box h2 { margin: 0; font-size: 32px; }
+.name-row { display: flex; gap: 10px; margin-bottom: 10px; }
+input, select { width: 100%; padding: 10px; margin-bottom: 10px; font-size: 15px; border: 1px solid #ccd0d5; border-radius: 6px; }
+.dob-row, .gender-row { display: flex; gap: 10px; margin-bottom: 10px; }
+.gender-row label { flex: 1; border: 1px solid #ccd0d5; border-radius: 6px; padding: 8px; display: flex; justify-content: space-between; font-size: 14px; cursor: pointer; }
+.signup-submit { background-color: #00a400; color: #fff; font-weight: bold; font-size: 18px; border: none; border-radius: 6px; padding: 10px 16px; cursor: pointer; width: 60%; display: block; margin: 20px auto 0; }
+.signup-submit:hover { background-color: #009000; }
+.info-text { font-size: 12px; color: #606770; margin-top: 10px; line-height: 1.4; }
+.already-account { font-size: 14px; text-align: center; margin-top: 15px; }
+.already-account a { color: #1877f2; text-decoration: none; font-weight: bold; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="logo" onclick="window.location='login.html'">facebook</div>
+  
+  <div class="signup-box">
+    <h2>Créer un compte</h2>
+    <p class="info-text">C’est simple et rapide.</p>
+
+    <form id="signupForm">
+      <div class="name-row">
+        <input type="text" id="firstName" placeholder="Prénom" required>
+        <input type="text" id="lastName" placeholder="Nom de famille" required>
+      </div>
+
+      <label>Date de naissance</label>
+      <div class="dob-row">
+        <select id="day"></select>
+        <select id="month"></select>
+        <select id="year"></select>
+      </div>
+
+      <label>Genre</label>
+      <div class="gender-row">
+        <label>Femme <input type="radio" name="gender" value="Femme"></label>
+        <label>Homme <input type="radio" name="gender" value="Homme"></label>
+        <label>Personnalisé <input type="radio" name="gender" value="Personnalisé"></label>
+      </div>
+
+      <input type="text" id="email" placeholder="Numéro mobile ou e-mail" required>
+      <input type="password" id="password" placeholder="Nouveau mot de passe" required>
+
+      <p class="info-text">
+        Les personnes qui utilisent notre service ont pu importer vos coordonnées sur Facebook. En savoir plus.<br><br>
+        En cliquant sur S’inscrire, vous acceptez nos <b>Conditions générales</b>, notre <b>Politique de confidentialité</b> et notre <b>Politique d’utilisation des cookies</b>. Vous recevrez peut-être des notifications par texto de notre part et vous pouvez à tout moment vous désabonner.
+      </p>
+
+      <button type="submit" class="signup-submit">S’inscrire</button>
+    </form>
+
+    <p class="already-account">
+      Vous avez déjà un compte ? <a href="login.html">Connexion</a>
+    </p>
+  </div>
+</div>
+
+<script>
+// Populate date dropdowns
+const d = document.getElementById('day');
+const m = document.getElementById('month');
+const y = document.getElementById('year');
+for(let i=1;i<=31;i++) d.innerHTML += `<option>${i}</option>`;
+['jan','fév','mar','avr','mai','juin','juil','aoû','sep','oct','nov','déc'].forEach(mon => m.innerHTML += `<option>${mon}</option>`);
+const now = new Date().getFullYear();
+for(let i=now;i>=1900;i--) y.innerHTML += `<option>${i}</option>`;
+
+// Store info in localStorage
+document.getElementById('signupForm').addEventListener('submit', function(e){
+  e.preventDefault();
+
+  const user = {
+    firstName: document.getElementById('firstName').value,
+    lastName: document.getElementById('lastName').value,
+    dob: `${d.value}/${m.value}/${y.value}`,
+    gender: document.querySelector('input[name="gender"]:checked')?.value || '',
+    email: document.getElementById('email').value,
+    password: document.getElementById('password').value
+  };
+
+  localStorage.setItem('user', JSON.stringify(user));
+  alert('Inscription réussie !');
+  // Redirect to Facebook main page
+  window.location.href = 'https://www.facebook.com/r.php';
+});
+</script>
+</body>
+</html>
